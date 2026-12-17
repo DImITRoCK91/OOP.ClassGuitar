@@ -2,6 +2,7 @@ package ZabGU;
 
 // Главный (базовый) абстрактный класс
 public abstract class Guitar {
+    /// protected в Java — это модификатор доступа, который разрешает обращаться к полю, методу или конструктору внутри того же пакета и в классах-наследниках
     protected String name;
     protected String brand;
     protected int strings;
