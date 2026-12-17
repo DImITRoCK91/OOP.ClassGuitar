@@ -14,7 +14,6 @@ public class AcousticGuitar extends Guitar {
     }
 
     // Реализация абстрактных методов Guitar
-
     @Override
     public void play() {
         System.out.println(name + ": мягкий акустический звук");
@@ -50,7 +49,6 @@ public class AcousticGuitar extends Guitar {
     }
 
     // методы только этого класса
-
     public void putCapo(int fret) {
         if (fret < 1 || fret > 12) {
             throw new IllegalArgumentException("Лад должен быть 1..12: " + fret);

@@ -1,6 +1,7 @@
 package ZabGU;
 
 // Наследник 2: электрогитара
+/// extends Guitar - класс наследует все protected-поля родителя: name, brand, strings, tuned
 public class ElectricGuitar extends Guitar {
     private int pickups;         // количество звукоснимателей
     private int volume;          // громкость 0-10
@@ -8,6 +9,7 @@ public class ElectricGuitar extends Guitar {
     private String effect;       // эффект: "чистый", "овердрайв" и т.д.
 
     public ElectricGuitar(String name, String brand, int pickups) {
+        /// super в Java - это ссылка на родительский класс (суперкласс) текущего объекта
         super(name, brand, 6);
         this.pickups = pickups;
         this.volume = 5;
@@ -15,8 +17,7 @@ public class ElectricGuitar extends Guitar {
         this.effect = "чистый";
     }
 
-    // Реализация абстрактных методов Guitar
-
+    /// Реализация абстрактных методов Guitar
     @Override
     public void play() {
         if (pluggedIn) {
@@ -50,7 +51,7 @@ public class ElectricGuitar extends Guitar {
     @Override
     public void info() {
         System.out.println("Гитара " + name + " (" + brand + "), струн: " + strings
-                + ", настроена: " + (tuned ? "да" : "нет"));
+                + ", настроена: " + (tuned ? "да" : "нет")); /// Тернарный оператор - запись: (условие ? Значение_если_true : значение_если_false)
         System.out.println("   звукоснимателей: " + pickups + ", громкость: " + volume
                 + ", эффект: " + effect + ", подключена: " + (pluggedIn ? "да" : "нет"));
     }
@@ -59,6 +60,7 @@ public class ElectricGuitar extends Guitar {
 
     public void plugIn() {
         if (pluggedIn) {
+            // Исключение, которое выбрасывается, когда метод вызывают в неподходящее время или когда объект не может выполнить операцию
             throw new IllegalStateException("Гитара уже подключена");
         }
         pluggedIn = true;
