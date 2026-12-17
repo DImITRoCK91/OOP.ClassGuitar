@@ -1,0 +1,86 @@
+// Наследник 2: электрогитара
+public class ElectricGuitar extends Guitar {
+    private int pickups;         // количество звукоснимателей
+    private int volume;          // громкость 0-10
+    private boolean pluggedIn;   // подключена ли к усилителю
+    private String effect;       // эффект: "чистый", "овердрайв" и т.д.
+
+    public ElectricGuitar(String name, String brand, int pickups) {
+        super(name, brand, 6);
+        this.pickups = pickups;
+        this.volume = 5;
+        this.pluggedIn = false;
+        this.effect = "чистый";
+    }
+
+    // Реализация абстрактных методов Guitar
+
+    @Override
+    public void play() {
+        if (pluggedIn) {
+            System.out.println(name + ": громкость " + volume + ", звук: " + effect);
+        } else {
+            System.out.println(name + ": тихий звук без усилителя");
+        }
+    }
+
+    @Override
+    public void tune() {
+        tuned = true;
+        System.out.println(name + ": настроено струн - " + strings);
+    }
+
+    @Override
+    public void strum() {
+        System.out.println(name + ": резкий бой по струнам");
+    }
+
+    @Override
+    public void changeStrings(int count) {
+        if (count < 4 || count > 12) {
+            throw new IllegalArgumentException("Струн должно быть 4..12: " + count);
+        }
+        strings = count;
+        tuned = false;
+        System.out.println(name + ": теперь струн - " + strings + ", нужна настройка");
+    }
+
+    @Override
+    public void info() {
+        System.out.println("Гитара " + name + " (" + brand + "), струн: " + strings
+                + ", настроена: " + (tuned ? "да" : "нет"));
+        System.out.println("   звукоснимателей: " + pickups + ", громкость: " + volume
+                + ", эффект: " + effect + ", подключена: " + (pluggedIn ? "да" : "нет"));
+    }
+
+    // методы только этого класса
+
+    public void plugIn() {
+        if (pluggedIn) {
+            throw new IllegalStateException("Гитара уже подключена");
+        }
+        pluggedIn = true;
+        System.out.println(name + ": подключена к усилителю");
+    }
+
+    public void unplug() {
+        if (!pluggedIn) {
+            throw new IllegalStateException("Гитара не подключена");
+        }
+        pluggedIn = false;
+        System.out.println(name + ": отключена от усилителя");
+    }
+
+    public void setVolume(int volume) {
+        if (volume < 0 || volume > 10) {
+            throw new IllegalArgumentException("Громкость должна быть 0..10: " + volume);
+        }
+        this.volume = volume;
+        System.out.println(name + ": громкость " + this.volume);
+    }
+
+    public void setEffect(String effect) {
+        this.effect = effect;
+        System.out.println(name + ": эффект " + effect);
+    }
+}
