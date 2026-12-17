@@ -1,7 +1,7 @@
-// Главный (базовый) класс
 package ZabGU;
 
-public class Guitar {
+// Главный (базовый) абстрактный класс
+public abstract class Guitar {
     protected String name;
     protected String brand;
     protected int strings;
@@ -14,30 +14,14 @@ public class Guitar {
         this.tuned = false;
     }
 
-    public void play() {
-        System.out.println(name + ": играет гитара");
-    }
+    // Абстрактные методы: тела нет, каждый наследник обязан реализовать их сам
+    public abstract void play();
 
-    public void tune() {
-        tuned = true;
-        System.out.println(name + ": настроено струн - " + strings);
-    }
+    public abstract void tune();
 
-    public void strum() {
-        System.out.println(name + ": бой по струнам");
-    }
+    public abstract void strum();
 
-    public void changeStrings(int count) {
-        if (count < 4 || count > 12) {
-            throw new IllegalArgumentException("Струн должно быть 4..12: " + count);
-        }
-        strings = count;
-        tuned = false;
-        System.out.println(name + ": теперь струн - " + strings + ", нужна настройка");
-    }
+    public abstract void changeStrings(int count);
 
-    public void info() {
-        System.out.println("Гитара " + name + " (" + brand + "), струн: " + strings
-                + ", настроена: " + (tuned ? "да" : "нет"));
-    }
+    public abstract void info();
 }
