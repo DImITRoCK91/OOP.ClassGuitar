@@ -1,3 +1,5 @@
+package ZabGU;
+
 // Наследник 1: акустическая гитара
 public class AcousticGuitar extends Guitar {
     private String bodyType;   // тип корпуса

@@ -1,3 +1,5 @@
+package ZabGU;
+
 // Наследник 2: электрогитара
 public class ElectricGuitar extends Guitar {
     private int pickups;         // количество звукоснимателей
