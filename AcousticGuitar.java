@@ -12,7 +12,7 @@ public class AcousticGuitar extends Guitar {
         this.wood = wood;
         this.capoFret = 0;
     }
-
+/// TODO: Добавить короткое описание методов
     // Реализация абстрактных методов Guitar
     @Override
     public void play() {
