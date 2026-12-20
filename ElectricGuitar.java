@@ -8,6 +8,7 @@ public class ElectricGuitar extends Guitar {
     private boolean pluggedIn;   // подключена ли к усилителю
     private String effect;       // эффект: "чистый", "овердрайв" и т.д.
 
+    /// Конструктор электронной гитары
     public ElectricGuitar(String name, String brand, int pickups) {
         /// super в Java - это ссылка на родительский класс (суперкласс) текущего объекта
         super(name, brand, 6);
@@ -17,7 +18,8 @@ public class ElectricGuitar extends Guitar {
         this.effect = "чистый";
     }
 
-    /// Реализация абстрактных методов Guitar
+    // Реализация абстрактных методов Guitar
+    /// Реализация play, гитара играет
     @Override
     public void play() {
         if (pluggedIn) {
@@ -27,17 +29,20 @@ public class ElectricGuitar extends Guitar {
         }
     }
 
+    /// Реализация tune, настраиваем, ставим флаг tuned = true
     @Override
     public void tune() {
         tuned = true;
         System.out.println(name + ": настроено струн - " + strings);
     }
 
+    /// Реализация strum, резкий бой по струнам
     @Override
     public void strum() {
         System.out.println(name + ": резкий бой по струнам");
     }
 
+    /// Реализация changeStrings, смена струн с проверкой диапазона
     @Override
     public void changeStrings(int count) {
         if (count < 4 || count > 12) {
@@ -47,7 +52,7 @@ public class ElectricGuitar extends Guitar {
         tuned = false;
         System.out.println(name + ": теперь струн - " + strings + ", нужна настройка");
     }
-
+    /// Вывод общей информации и характеристика электрогитары
     @Override
     public void info() {
         System.out.println("Гитара " + name + " (" + brand + "), струн: " + strings
@@ -57,7 +62,7 @@ public class ElectricGuitar extends Guitar {
     }
 
     // методы только этого класса
-
+    /// Подключить гитару
     public void plugIn() {
         if (pluggedIn) {
             // Исключение, которое выбрасывается, когда метод вызывают в неподходящее время или когда объект не может выполнить операцию
@@ -67,6 +72,7 @@ public class ElectricGuitar extends Guitar {
         System.out.println(name + ": подключена к усилителю");
     }
 
+    ///  Выключить гитару
     public void unplug() {
         if (!pluggedIn) {
             throw new IllegalStateException("Гитара не подключена");
@@ -75,6 +81,7 @@ public class ElectricGuitar extends Guitar {
         System.out.println(name + ": отключена от усилителя");
     }
 
+    /// Сеттер громкости, выкрутить громкость гитары на определённый уровень, на вход volume
     public void setVolume(int volume) {
         if (volume < 0 || volume > 10) {
             throw new IllegalArgumentException("Громкость должна быть 0..10: " + volume);
@@ -83,6 +90,7 @@ public class ElectricGuitar extends Guitar {
         System.out.println(name + ": громкость " + this.volume);
     }
 
+    ///  Сеттер эффекта, поставить любой эффект
     public void setEffect(String effect) {
         this.effect = effect;
         System.out.println(name + ": эффект " + effect);
